@@ -7,7 +7,7 @@ Choices made while building NightShift overnight, and why. Newest sections are a
 - **Repository.** This session started with no code. `tp009879/Night-shift-` was empty and had been pushed to a minute earlier, so I took it as the home for this project. Commits go straight to `main` because an empty repository has no other branch to compare with.
 - **Python 3.11 or newer.** That is the first version with `tomllib`, which reads the config file without an extra package.
 - **Run it from the clone.** `python -m nightshift demo` works with nothing installed. I did not build an installable package, because the config and location files are meant to be opened and edited.
-- **No license file.** That is a legal choice only you can make. Without one, others may read the code but not reuse it. MIT is the usual pick for a portfolio.
+- **MIT license**, chosen by the project owner. The copyright line uses the GitHub username. The dashboard fonts keep their own license, the SIL Open Font License.
 
 ## Simulator
 

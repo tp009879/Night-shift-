@@ -115,4 +115,6 @@ It catches careless attackers and misses patient ones. Attackers who go slowly, 
 
 NightShift was built with [Claude Code](https://claude.com/claude-code), which wrote the code, tests and documents from my brief. The off-hours login rule is left for me to write myself. The stub is in [`off_hours_login.py`](nightshift/rules/off_hours_login.py).
 
-The dashboard fonts are Barlow and Barlow Condensed, used under the [SIL Open Font License](nightshift/dashboard/fonts/OFL.txt).
+## License
+
+[MIT](LICENSE). The dashboard fonts are Barlow and Barlow Condensed, used under the [SIL Open Font License](nightshift/dashboard/fonts/OFL.txt).

@@ -15,7 +15,6 @@
 ## Left for you
 
 - [ ] Rule six, off-hours logins. Start in `nightshift/rules/off_hours_login.py`.
-- [ ] Decide whether to add a license.
 
 ## Known gaps
 

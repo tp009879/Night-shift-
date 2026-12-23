@@ -1,0 +1,46 @@
+# NightShift settings. Change a number, run `python -m nightshift scan` again,
+# then `python -m nightshift score` to see what it did to the results.
+
+[parser]
+# Classic auth.log lines have no year ("Nov 14 03:12:55").
+# "auto" borrows the year from the newest log line that does have one.
+# Or force it with a number, e.g. syslog_year = 2026
+syslog_year = "auto"
+
+[alerts]
+max_evidence_lines = 8          # evidence lines kept per alert (first ones + last ones)
+
+[rules.brute_force]
+enabled = true
+failures = 10                   # this many failed logins from one IP...
+window_minutes = 10             # ...inside this many minutes
+tries_per_account_above = 3     # averaging more than this per account (fewer looks like spraying)
+
+[rules.password_spraying]
+enabled = true
+accounts = 8                    # this many different accounts failed from one IP...
+window_minutes = 30             # ...inside this many minutes
+tries_per_account_at_most = 3   # averaging no more than this many tries each
+
+[rules.success_after_failures]
+enabled = true
+window_minutes = 30             # how far back to look when a login succeeds
+failures_same_account = 5       # failures for the same account from the same IP
+failures_same_ip = 10           # or failures from that IP across all accounts
+
+[rules.impossible_travel]
+enabled = true
+max_speed_kmh = 900             # roughly a passenger jet
+min_distance_km = 500           # IP locations are fuzzy, so ignore short hops
+# An address here says where a company machine is, not where the person is.
+ignore_networks = ["192.0.2.128/26", "192.0.2.192/28"]   # our servers, our VPN gateway
+
+[rules.new_admin]
+enabled = true
+window_minutes = 60             # account created, then made admin within this time
+admin_groups = ["domain admins", "enterprise admins", "administrators", "sudo", "wheel"]
+
+# Rule six is yours to write. See nightshift/rules/off_hours_login.py for hints.
+# Set enabled = true when you are ready, and add any settings your rule needs.
+[rules.off_hours_login]
+enabled = false

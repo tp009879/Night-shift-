@@ -1,0 +1,48 @@
+# INVENTED DATA. These networks are reserved for documentation (RFC 5737 and RFC 3849),
+# so nobody on the real internet owns them. The cities are real; the link between
+# an address and a city is made up for this project.
+# 203.0.113.240/28 is left out on purpose so "location unknown" gets exercised.
+network,city,country,latitude,longitude,note
+192.0.2.0/25,Liverpool,United Kingdom,53.41,-2.98,head office desks
+192.0.2.128/26,Liverpool,United Kingdom,53.41,-2.98,company servers
+192.0.2.192/28,Liverpool,United Kingdom,53.41,-2.98,company VPN gateway
+192.0.2.208/28,Belfast,United Kingdom,54.6,-5.93,Belfast depot
+198.51.100.0/28,Liverpool,United Kingdom,53.41,-2.98,broadband and hosting
+198.51.100.16/28,Manchester,United Kingdom,53.48,-2.24,broadband and hosting
+198.51.100.32/28,Leeds,United Kingdom,53.8,-1.55,broadband and hosting
+198.51.100.48/28,Glasgow,United Kingdom,55.86,-4.25,broadband and hosting
+198.51.100.64/28,London,United Kingdom,51.51,-0.13,broadband and hosting
+198.51.100.80/28,Cardiff,United Kingdom,51.48,-3.18,broadband and hosting
+198.51.100.96/28,Dublin,Ireland,53.35,-6.26,broadband and hosting
+198.51.100.112/28,Belfast,United Kingdom,54.6,-5.93,broadband and hosting
+198.51.100.128/28,Paris,France,48.86,2.35,broadband and hosting
+198.51.100.144/28,Amsterdam,Netherlands,52.37,4.9,broadband and hosting
+198.51.100.160/28,Lisbon,Portugal,38.72,-9.14,broadband and hosting
+198.51.100.176/28,Madrid,Spain,40.42,-3.7,broadband and hosting
+198.51.100.192/28,Frankfurt,Germany,50.11,8.68,broadband and hosting
+198.51.100.208/28,Stockholm,Sweden,59.33,18.07,broadband and hosting
+198.51.100.224/28,Milan,Italy,45.46,9.19,broadband and hosting
+198.51.100.240/28,Copenhagen,Denmark,55.68,12.57,broadband and hosting
+203.0.113.0/28,Toronto,Canada,43.65,-79.38,hosting
+203.0.113.16/28,Seattle,United States,47.61,-122.33,hosting
+203.0.113.32/28,Sao Paulo,Brazil,-23.55,-46.63,hosting
+203.0.113.48/28,Singapore,Singapore,1.35,103.82,hosting
+203.0.113.64/28,Sydney,Australia,-33.87,151.21,hosting
+203.0.113.80/28,Osaka,Japan,34.69,135.5,hosting
+203.0.113.96/28,Johannesburg,South Africa,-26.2,28.05,hosting
+203.0.113.112/28,Reykjavik,Iceland,64.15,-21.94,hosting
+203.0.113.128/28,Warsaw,Poland,52.23,21.01,hosting
+203.0.113.144/28,Athens,Greece,37.98,23.73,hosting
+203.0.113.160/28,Mexico City,Mexico,19.43,-99.13,hosting
+203.0.113.176/28,Auckland,New Zealand,-36.85,174.76,hosting
+203.0.113.192/28,Helsinki,Finland,60.17,24.94,hosting
+203.0.113.208/28,Denver,United States,39.74,-104.99,hosting
+203.0.113.224/28,Santiago,Chile,-33.45,-70.67,hosting
+2001:db8:1::/48,Liverpool,United Kingdom,53.41,-2.98,IPv6 broadband
+2001:db8:2::/48,Manchester,United Kingdom,53.48,-2.24,IPv6 broadband
+2001:db8:3::/48,Leeds,United Kingdom,53.8,-1.55,IPv6 broadband
+2001:db8:4::/48,Glasgow,United Kingdom,55.86,-4.25,IPv6 broadband
+2001:db8:5::/48,London,United Kingdom,51.51,-0.13,IPv6 broadband
+2001:db8:6::/48,Cardiff,United Kingdom,51.48,-3.18,IPv6 broadband
+2001:db8:7::/48,Dublin,Ireland,53.35,-6.26,IPv6 broadband
+2001:db8:8::/48,Belfast,United Kingdom,54.6,-5.93,IPv6 broadband

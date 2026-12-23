@@ -1,0 +1,13 @@
+[project]
+name = "nightshift"
+version = "1.0.0"
+description = "Reads login logs, catches attacks, and explains them in plain English."
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

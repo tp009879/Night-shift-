@@ -19,3 +19,12 @@ Choices made while building NightShift overnight, and why. Newest sections are a
 - **The simulator never reads `config.toml`**, and a test enforces it.
 - **Two attacks for rule six.** Off-hours logins are in the logs and the answer key, but do not count in the score until you turn your rule on.
 - **Answer key labels describe the attacker, not our thresholds.** Someone guessing 6 passwords is labelled brute force even though the rule needs 10. That costs us points, honestly.
+
+## Parsers
+
+- **One line, one row for CSV.** Normally a stray quote mark can swallow the rest of a CSV file. Reading each line by itself limits the damage to that line. The cost: a field containing a real line break is counted as bad.
+- **Missing years.** Classic `auth.log` lines have no year, so NightShift borrows it from the newest dated line elsewhere in the logs. A lone date far from every other date is ignored, so one corrupt line cannot shift the rest. You can also force a year in `config.toml`.
+- **"Ignored" and "bad" are separate counts.** Ignored means healthy but not about logins. Bad means broken.
+- **"Invalid user" lines are not counted as failures**, because `sshd` also writes a "Failed password" line for the same attempt.
+- **Usernames cannot forge an address.** Attackers choose the username, so one can contain `from 192.0.2.10 port 22`. The parser takes the last "from" on the line, which `sshd` wrote. The simulator includes this trick.
+- **Limits against hostile input.** Lines over 64 KB are skipped, and "message repeated" counts stop at 1,000.

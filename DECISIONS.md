@@ -28,3 +28,16 @@ Choices made while building NightShift overnight, and why. Newest sections are a
 - **"Invalid user" lines are not counted as failures**, because `sshd` also writes a "Failed password" line for the same attempt.
 - **Usernames cannot forge an address.** Attackers choose the username, so one can contain `from 192.0.2.10 port 22`. The parser takes the last "from" on the line, which `sshd` wrote. The simulator includes this trick.
 - **Limits against hostile input.** Lines over 64 KB are skipped, and "message repeated" counts stop at 1,000.
+
+## Detection rules and alerts
+
+- **Both parts landed in one commit**, because a rule has nothing to return without an alert.
+- **Brute force and spraying are told apart by tries per account.** More than 3 on average is brute force; 3 or fewer over many accounts is spraying. One IP's burst can therefore only be one or the other at any moment.
+- **Both group by a single IP address.** This is simple to explain and is how tools like fail2ban work. It also means an attacker who spreads guesses over many addresses gets through. I left that in, and the scorecard shows it.
+- **One attack should make one alert.** A burst keeps growing until things go quiet for a full window.
+- **"Success after failures" needs the success to come from the attacking IP.** Otherwise every attack on Bob would raise an alarm when the real Bob logs in at his desk.
+- **Impossible travel ignores our own servers and VPN gateway**, because those addresses say where a machine is, not where the person is.
+- **New Windows admins are matched by account ID (SID)**, since group events may show a display name instead of a login name.
+- **Company addresses lower the severity but never hide an alert.** Insiders and infected laptops exist.
+- **MITRE IDs were checked against attack.mitre.org** on 23 December 2026 (ATT&CK v20.1). The site now calls T1078's old "Defense Evasion" tactic "Stealth", so the code uses the current name.
+- **Rule six is an exercise.** It has a stub, hints and skipped tests. No solution exists anywhere in the repository or its history.

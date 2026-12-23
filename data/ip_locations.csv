@@ -25,7 +25,7 @@ network,city,country,latitude,longitude,note
 198.51.100.240/28,Copenhagen,Denmark,55.68,12.57,broadband and hosting
 203.0.113.0/28,Toronto,Canada,43.65,-79.38,hosting
 203.0.113.16/28,Seattle,United States,47.61,-122.33,hosting
-203.0.113.32/28,Sao Paulo,Brazil,-23.55,-46.63,hosting
+203.0.113.32/28,São Paulo,Brazil,-23.55,-46.63,hosting
 203.0.113.48/28,Singapore,Singapore,1.35,103.82,hosting
 203.0.113.64/28,Sydney,Australia,-33.87,151.21,hosting
 203.0.113.80/28,Osaka,Japan,34.69,135.5,hosting

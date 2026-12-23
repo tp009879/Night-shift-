@@ -67,3 +67,7 @@ Choices made while building NightShift overnight, and why. Newest sections are a
 ## Checking the tests
 
 - **I broke the code on purpose** in 13 ways, in throwaway copies, to see whether the tests noticed. They caught 11. One survivor was harmless. The other was a real gap in the spraying tests, now covered.
+
+## Exercise
+
+- **I checked that rule six can be solved** with a throwaway version outside the repository, then deleted it. All three skipped tests can pass, and the scorecard picks the rule up on its own.

@@ -72,7 +72,7 @@ An alert counts as a catch if it came from the right rule, at the right time, ab
 Two standard words to know:
 
 - **Recall** is the share of attacks you caught. The benchmark says 66%.
-- **Precision** is the share of alerts that were real. The benchmark says 76%.
+- **Precision** is the share of alerts that were real. The benchmark says 76%, counting side alerts as real because they do point at a real attack.
 
 ### 6. The dashboard
 
@@ -124,7 +124,7 @@ The rules count events in short windows from a single address. An attacker who w
 They are common-sense starting points: people mistype a few times, not ten times in ten minutes. They were set before the first score and not tuned afterwards, because tuning against the same test you report makes the score look better than it is. In a real company I would tune them on that company's own normal activity.
 
 **8. How do you know the detector is not cheating?**
-The answer key is in a separate folder and only the scoring code opens it. One test records every file opened during a scan. Another deletes the key, and another fills it with lies, and the alerts stay the same.
+The answer key is in a separate folder and only the scoring code opens it. One test records every file opened during a scan. Another shows that the alerts stay the same when the key is missing or full of lies.
 
 **9. Why treat log text as untrusted?**
 Attackers write part of it. The username field holds whatever they typed. They could put a script in it to attack whoever opens the report, or fake text to frame another address. So NightShift escapes everything it shows and reads the address from the part of the line that the server wrote.

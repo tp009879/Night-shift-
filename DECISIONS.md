@@ -49,3 +49,21 @@ Choices made while building NightShift overnight, and why. Newest sections are a
 - **Alerts must match on address and time**, not just on the account. Otherwise a colleague's typo during an attack would count as a catch.
 - **"Side alerts" are a separate column.** A break-in from Osaka also trips impossible travel. That is not a false alarm, but it should not earn a point either.
 - **A benchmark over 100 simulated companies** (`scripts/benchmark.py`) sits next to the demo score, because a few attacks per rule is too small a sample. It uses seeds 1001 to 1100. I used seeds 1 to 50 while building.
+
+## Dashboard
+
+- **The look is a building at night.** Each row is one night, noon to noon, so midnight sits in the middle and one night's trouble stays together. Each hour is a window. This also fits a phone held upright.
+- **No JavaScript at all.** The timeline links and severity filter are plain HTML and CSS. The page also tells the browser to refuse all scripts and all network requests, so an injected script would not run even if escaping had a hole.
+- **Escaping is the default, not a step to remember.** Every tag is built by one function that escapes whatever it is given. Tests feed hostile text through every field and check that no tag appears or disappears.
+- **Invisible characters are shown as codes**, in the HTML and in the terminal. They can hide text or mess up a terminal window.
+- **Severity is shown by fill level as well as colour**, and by a word in the alert list, so it does not depend on colour vision.
+- **Fonts.** Barlow and Barlow Condensed are packed into the page so it looks the same offline. They are free under the SIL Open Font License, included in `nightshift/dashboard/fonts/OFL.txt`. They are files, not a Python package.
+- **Tapping a window jumps to the alert but does not open it.** Opening it as well would need JavaScript or newer browser features.
+
+## Commands
+
+- **The score command refuses mismatched files.** If you scan your own logs, or re-run the simulator without scanning again, it stops and says so instead of giving a wrong score. The report leaves out an outdated scorecard.
+
+## Checking the tests
+
+- **I broke the code on purpose** in 13 ways, in throwaway copies, to see whether the tests noticed. They caught 11. One survivor was harmless. The other was a real gap in the spraying tests, now covered.

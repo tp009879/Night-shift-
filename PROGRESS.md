@@ -5,6 +5,9 @@
 - [x] 3. Detection rules
 - [x] 4. Alerts
 - [x] 5. Scoring
-- [ ] 6. Dashboard
-- [ ] 7. Commands
-- [ ] CI, STUDY.md, README, fresh-clone check
+- [x] 6. Dashboard
+- [x] 7. Commands
+- [x] GitHub Actions
+- [ ] STUDY.md
+- [ ] README with screenshots and scores
+- [ ] Fresh-clone check

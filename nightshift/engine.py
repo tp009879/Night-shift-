@@ -9,7 +9,8 @@ from . import mitre
 from .alerts import pick_evidence
 from .config import rule_settings
 from .event import LOGIN_FAILURE, LOGIN_SUCCESS
-from .parsers import read_logs
+from .geo import in_networks
+from .parsers import fingerprint, read_logs
 from .rules import ALL_RULES
 
 
@@ -20,13 +21,14 @@ def scan(logs_path, config, locations):
     limit = config["alerts"]["max_evidence_lines"]
     alert_data = [alert_to_data(number, alert, limit) for number, alert in enumerate(alerts, start=1)]
     return {
+        "logs_fingerprint": fingerprint(logs_path),
         "files": [vars(report) for report in reports],
         "period": {"start": events[0].time.isoformat(), "end": events[-1].time.isoformat()} if events else None,
         "totals": {kind: sum(e.kind == kind for e in events) for kind in (LOGIN_SUCCESS, LOGIN_FAILURE)},
         "failures_per_hour": failures_per_hour(events),
         "rules": rules,
         "alerts": alert_data,
-        "attackers": describe_attackers(alert_data, events, locations),
+        "attackers": describe_attackers(alert_data, events, locations, config["company"]["networks"]),
     }
 
 
@@ -76,7 +78,7 @@ def failures_per_hour(events):
 SEVERITY_POINTS = {"critical": 8, "high": 4, "medium": 2, "low": 1}
 
 
-def describe_attackers(alerts, events, locations):
+def describe_attackers(alerts, events, locations, company_networks):
     """Every suspect address, worst first. Points come from alert severity."""
     points, seen_in = Counter(), {}
     for alert in alerts:
@@ -89,6 +91,7 @@ def describe_attackers(alerts, events, locations):
     return [{
         "ip": ip,
         "location": str(locations.find(ip) or "Unknown location"),
+        "inside_company": in_networks(ip, company_networks),
         "points": points[ip],
         "failures": failures[ip],
         "successes": successes[ip],

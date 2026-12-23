@@ -1,0 +1,143 @@
+@font-face { font-family: "Barlow"; font-weight: 400; src: url(barlow-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; src: url(barlow-latin-600-normal.woff2) format("woff2"); }
+@font-face { font-family: "Barlow Condensed"; font-weight: 600; src: url(barlow-condensed-latin-600-normal.woff2) format("woff2"); }
+
+:root {
+  --dusk: #1a2430;        /* page */
+  --wall: #212d3b;        /* raised surfaces */
+  --unlit: #2a3848;       /* empty window, rules */
+  --s1: #3a5c79; --s2: #4f7fa6; --s3: #74a9cf; --s4: #aed6ee;
+  --medium: #f2d77f; --high: #ee8a35; --critical: #e8436a;
+  --text: #e8edf1; --quiet: #a7b5c2; --link: #aed6ee;
+  --sign: "Barlow Condensed", "DIN Condensed", "Arial Narrow", sans-serif;
+  --body: "Barlow", "Avenir Next", "Segoe UI", Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { background: var(--dusk); color: var(--text); font: 400 1.0625rem/1.5 var(--body); -webkit-text-size-adjust: 100%; }
+body { max-width: 76rem; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+a { color: var(--link); text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
+table { border-collapse: collapse; width: 100%; }
+th { font-weight: 400; text-align: left; }
+ul, ol { list-style: none; }
+.quiet { color: var(--quiet); font-size: 0.9375rem; }
+.hidden-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* Header */
+.name { font: 600 1.25rem/1 var(--sign); color: var(--medium); }
+h1 { font: 600 clamp(2.75rem, 11vw, 5rem)/0.98 var(--sign); margin: 1.25rem 0 0.75rem; max-width: 14ch; text-wrap: balance; }
+.intro { max-width: 34rem; }
+nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; margin-top: 0.75rem; }
+nav a { padding: 0.5rem 0; }
+h2 { font: 600 2rem/1.1 var(--sign); margin-bottom: 0.375rem; }
+section { margin-top: 2.75rem; scroll-margin-top: 1rem; }
+
+/* The building */
+.building { table-layout: fixed; border-collapse: separate; border-spacing: 1px 3px; margin: 1rem 0 0.75rem; }
+.building tr > :first-child { width: 3.1rem; }
+.building th { color: var(--quiet); font-size: 0.8125rem; white-space: nowrap; line-height: 1.2; }
+.building td { height: 1.5rem; padding: 0; position: relative; }
+.building thead td { height: auto; }
+.building tbody td.s0, .swatch.s0 { background: var(--unlit); }
+.s1 { background: var(--s1); } .s2 { background: var(--s2); } .s3 { background: var(--s3); } .s4 { background: var(--s4); }
+
+/* Alerts light a window. The blind opens further as severity rises, so it does
+   not depend on telling the colours apart. */
+.lit { position: absolute; inset: 0; display: grid; place-items: center; text-decoration: none; background-color: var(--dusk);
+  color: #14100a; font: 600 0.875rem/1 var(--sign); }
+.lit span { position: relative; }
+.lit::before, .pane::before { content: ""; position: absolute; inset: auto 0 0; }
+.pane { position: relative; display: inline-block; width: 0.8rem; height: 1.25rem; background: var(--dusk); box-shadow: 0 0 0 1px var(--unlit); vertical-align: middle; flex: none; }
+.low::before { background: var(--medium); height: 40%; }
+.medium::before { background: var(--medium); height: 62%; }
+.high::before { background: var(--high); height: 80%; }
+.critical::before { background: var(--critical); height: 100%; }
+.lit.low, .lit.medium, .lit.high { align-items: end; padding-bottom: 1px; }
+
+.legend { display: flex; flex-wrap: wrap; gap: 0.375rem 2rem; font-size: 0.875rem; color: var(--quiet); }
+.legend p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; }
+.key { display: inline-flex; align-items: center; gap: 0.375rem; }
+.swatch { width: 0.8rem; height: 1.25rem; }
+
+/* Alerts */
+.filters { border: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 1rem; }
+.filters label { position: relative; }
+.filters input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; cursor: pointer; }
+.filters span { display: block; padding: 0.5rem 0.875rem; background: var(--wall); border-radius: 3px; }
+.filters input:checked + span { background: var(--text); color: var(--dusk); }
+.filters input:focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+#alerts:has(#show-critical:checked) .alert:not(.critical, :target),
+#alerts:has(#show-high:checked) .alert:not(.high, :target),
+#alerts:has(#show-medium:checked) .alert:not(.medium, :target),
+#alerts:has(#show-low:checked) .alert:not(.low, :target) { display: none; }
+
+.alert { border-top: 1px solid var(--unlit); scroll-margin-top: 1rem; }
+.alert:last-child { border-bottom: 1px solid var(--unlit); }
+.alert::before { content: none; }
+summary { cursor: pointer; }
+.alert summary { display: grid; grid-template-columns: auto 1fr; gap: 0 0.875rem; align-items: center; padding: 0.75rem 0; list-style: none; }
+.alert summary::-webkit-details-marker { display: none; }
+.alert .pane { grid-row: span 2; width: 1.25rem; height: 2.125rem; }
+.alert .title { font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; }
+.alert .meta { color: var(--quiet); font-size: 0.9375rem; }
+.alert[open] summary { padding-bottom: 0.25rem; }
+.alert:target { background: var(--wall); box-shadow: 0 0 0 0.625rem var(--wall); border-color: transparent; }
+.body { padding: 0 0 1.5rem 2.125rem; max-width: 44rem; }
+.body p { overflow-wrap: anywhere; }
+h4 { font: 600 1rem/1.4 var(--body); margin-top: 1rem; }
+.evidence { margin-top: 0.5rem; }
+.evidence li { padding: 0.5rem 0.75rem; background: #141c26; margin-bottom: 2px; }
+.where { display: block; color: var(--quiet); font-size: 0.8125rem; overflow-wrap: anywhere; }
+code { font: 0.8125rem/1.45 ui-monospace, Menlo, Consolas, monospace; overflow-wrap: anywhere; white-space: pre-wrap; }
+.mitre .quiet { display: block; }
+.body > :last-child { margin-top: 1rem; }
+
+/* Attackers */
+.attackers, .health { margin-top: 0.75rem; }
+.attackers thead th, .health thead th { color: var(--quiet); font-size: 0.875rem; padding-bottom: 0.25rem; vertical-align: bottom; line-height: 1.2; }
+.attackers tbody tr, .health tbody tr { border-top: 1px solid var(--unlit); }
+.attackers td, .attackers th { padding: 0.5rem 0.5rem 0.5rem 0; vertical-align: top; }
+.attackers .ip { display: block; font-weight: 600; overflow-wrap: anywhere; }
+.attackers .quiet { display: block; line-height: 1.3; }
+.attackers .links { width: 4.5rem; padding-right: 0; }
+.attackers .links a { display: inline-block; padding-right: 0.5rem; }
+.number { font-variant-numeric: tabular-nums; }
+.bar { display: block; width: 4.5rem; height: 4px; margin-top: 0.25rem; }
+.bar rect { fill: var(--s3); }
+
+/* Scorecard */
+#scorecard > .legend { margin-top: 0.5rem; }
+.step { display: inline-block; width: 0.75rem; height: 1.125rem; box-shadow: inset 0 0 0 1.5px var(--s2); vertical-align: middle; }
+.step.caught { background: var(--medium); box-shadow: none; }
+.rules { margin: 0.75rem 0; }
+.rules li { padding: 0.5rem 0; border-top: 1px solid var(--unlit); }
+.rule { display: block; font-weight: 600; }
+.steps { display: flex; flex-wrap: wrap; gap: 3px; margin: 0.25rem 0; }
+.more { margin-top: 0.75rem; }
+.more summary { padding: 0.5rem 0; color: var(--link); }
+.more li { padding: 0.5rem 0; border-top: 1px solid var(--unlit); overflow-wrap: anywhere; }
+.more .quiet { display: block; }
+
+/* Log files */
+.health th, .health td { padding: 0.375rem 0.5rem 0.375rem 0; font-size: 0.9375rem; }
+.health td, .health thead th:not(:first-child) { text-align: right; font-variant-numeric: tabular-nums; }
+.health tbody th { overflow-wrap: anywhere; }
+.health + p { margin-top: 0.5rem; }
+
+footer { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--unlit); color: var(--quiet); font-size: 0.9375rem; }
+
+@media (min-width: 56rem) {
+  body { padding: 2rem 2.5rem 4rem; }
+  .building { border-spacing: 3px 4px; }
+  .building tr > :first-child { width: 4rem; }
+  .building th { font-size: 0.9375rem; }
+  .building td { height: 1.75rem; }
+  .lit { font-size: 1.0625rem; }
+  .columns { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 0 4rem; align-items: start; }
+}
+@media (hover: hover) {
+  .alert summary:hover .title, .more summary:hover { text-decoration: underline; text-underline-offset: 0.18em; text-decoration-thickness: 1px; }
+  .lit:hover { outline: 2px solid var(--text); }
+}
+@media print { html { background: #fff; color: #000; } }

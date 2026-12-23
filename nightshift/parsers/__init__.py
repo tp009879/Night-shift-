@@ -3,6 +3,7 @@
 This only ever opens files for reading.
 """
 
+import hashlib
 import re
 from dataclasses import dataclass, field
 from datetime import datetime, timedelta, timezone
@@ -40,6 +41,17 @@ def find_logs(path):
     if not path.is_dir():
         raise FileNotFoundError(f"no logs at {path}")
     return sorted(p for p in path.rglob("*") if p.suffix.lower() in (".log", ".csv") and p.is_file())
+
+
+def fingerprint(path):
+    """A short code that changes if any log file changes. Lets the score command
+    notice when a scan and an answer key do not belong together."""
+    digest = hashlib.sha256()
+    for file in find_logs(path):
+        digest.update(file.name.encode("utf-8", "replace") + b"\0")
+        with open(file, "rb") as handle:
+            digest.update(hashlib.file_digest(handle, "sha256").digest())
+    return digest.hexdigest()[:16]
 
 
 def read_logs(path, syslog_year="auto"):

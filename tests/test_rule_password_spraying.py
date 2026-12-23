@@ -33,6 +33,12 @@ def test_ignores_hammering_a_single_account():
     assert run_rule(rule, spray(1, tries=100)) == []
 
 
+def test_leaves_heavy_guessing_on_many_accounts_to_the_brute_force_rule():
+    """Ten accounts, but thirty tries at each before moving to the next."""
+    events = [make_event(LOGIN_FAILURE, f"user{i // 30}", SINGAPORE, MONDAY + seconds(2) * i) for i in range(300)]
+    assert run_rule(rule, events) == []
+
+
 def test_threshold_is_exact_and_comes_from_config():
     assert run_rule(rule, spray(7)) == []
     assert len(run_rule(rule, spray(8))) == 1

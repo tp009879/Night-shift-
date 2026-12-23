@@ -8,6 +8,6 @@
 - [x] 6. Dashboard
 - [x] 7. Commands
 - [x] GitHub Actions
-- [ ] STUDY.md
-- [ ] README with screenshots and scores
+- [x] STUDY.md
+- [x] README with screenshots and scores
 - [ ] Fresh-clone check

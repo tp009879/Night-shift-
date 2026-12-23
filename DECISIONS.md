@@ -41,3 +41,11 @@ Choices made while building NightShift overnight, and why. Newest sections are a
 - **Company addresses lower the severity but never hide an alert.** Insiders and infected laptops exist.
 - **MITRE IDs were checked against attack.mitre.org** on 23 December 2026 (ATT&CK v20.1). The site now calls T1078's old "Defense Evasion" tactic "Stealth", so the code uses the current name.
 - **Rule six is an exercise.** It has a stub, hints and skipped tests. No solution exists anywhere in the repository or its history.
+
+## Scoring
+
+- **The detector cannot see the answer key.** Four checks back this up: the key lives outside the logs folder, the detector code never imports the scorer, a test records every file Python opens during a scan, and another test shows that results do not change when the key is missing or full of lies.
+- **I did not tune the thresholds.** They were set to common-sense values before the first score and never changed. The first score was the final score.
+- **Alerts must match on address and time**, not just on the account. Otherwise a colleague's typo during an attack would count as a catch.
+- **"Side alerts" are a separate column.** A break-in from Osaka also trips impossible travel. That is not a false alarm, but it should not earn a point either.
+- **A benchmark over 100 simulated companies** (`scripts/benchmark.py`) sits next to the demo score, because a few attacks per rule is too small a sample. It uses seeds 1001 to 1100. I used seeds 1 to 50 while building.
